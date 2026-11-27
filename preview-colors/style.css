@@ -308,7 +308,7 @@ html.light .theme-btn .ic-sun { display: block; }
 
 /* light theme */
 html.light {
-  --ink: #1c2247;
+  --ink: #12363d;
   --ink-2: #4a5480;
   --line: rgba(24, 30, 78, .18);
   --glass: rgba(24, 30, 78, .055);
@@ -319,12 +319,12 @@ html.light body {
     radial-gradient(620px 420px at 88% -6%, rgba(47, 143, 157, .16), transparent 62%),
     radial-gradient(520px 400px at -8% 22%, rgba(0, 160, 220, .12), transparent 60%),
     radial-gradient(720px 520px at 50% 112%, rgba(217, 183, 122, .10), transparent 62%),
-    linear-gradient(180deg, #f5f7ff 0%, #efeafe 48%, #fdeef8 100%);
+    linear-gradient(180deg, #eef6f3 0%, #e6f1ee 48%, #f3efe3 100%);
   background-attachment: fixed;
 }
 html.light .stars, html.light .stars2 { opacity: .14; }
-html.light .panel.low h2 { color: #1c2247; }
-html.light .panel.low.about h2 { background: linear-gradient(135deg, #1c2247 30%, #2f8f9d 100%); -webkit-background-clip: text; background-clip: text; }
+html.light .panel.low h2 { color: #12363d; }
+html.light .panel.low.about h2 { background: linear-gradient(135deg, #12363d 30%, #2f8f9d 100%); -webkit-background-clip: text; background-clip: text; }
 html.light .about .pill-mini { color: #5b4bd6; background: rgba(99,102,241,.12); }
 html.light .faq-sec details { background: rgba(255,255,255,.72); border-color: rgba(24,30,78,.14); }
 html.light .faq-sec details[open] { border-color: rgba(124,92,255,.55); }
@@ -688,7 +688,7 @@ html[dir="rtl"] #social-panel textarea, html[dir="rtl"] #social-panel input { di
 
 /* readable foreground surfaces over the plain video (video itself untouched) */
 header, .panel.low { border-radius: 22px; padding-block: 14px; padding-inline: 14px; background: rgba(10, 14, 34, .66); }
-html.light header, html.light .panel.low { background: rgba(255, 255, 255, .84); }
-html.light .nav .lang, html.light .theme-btn { background: rgba(255,255,255,.88); color: #1c2247; }
-html.light .panel#go-panel, html.light .panel#rate-panel { background-color: rgba(255,255,255,.84); }
+html.light header, html.light .panel.low { background: rgba(238, 247, 244, .84); }
+html.light .nav .lang, html.light .theme-btn { background: rgba(255,255,255,.88); color: #12363d; }
+html.light .panel#go-panel, html.light .panel#rate-panel { background-color: rgba(238,247,244,.84); }
 header { max-width: 760px; margin-inline: auto; }
