@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NOVA · معاينة تيك توك (فيديو وصور)</title>
+<style>
+  :root{ --bg:#0a1622; --bg2:#12263a; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+         --txt:#eaf2f7; --dim:#9db2c4; --accent:#6ee7d7; --accent2:#d9b77a; }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,#17384f 0%,transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));
+       color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;text-align:right}
+  .wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.28em;font-size:20px;color:#fff}
+  .brand span{color:var(--accent)}
+  .badge{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(217,183,122,.5);color:var(--accent2);background:rgba(217,183,122,.08)}
+  h1{font-size:clamp(22px,4vw,32px);margin:26px 0 8px;line-height:1.35}
+  .sub{color:var(--dim);margin:0 0 22px;font-size:15px;line-height:1.7}
+  .box{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;flex-wrap:wrap}
+  input{flex:1 1 320px;min-width:0;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--txt);
+        border-radius:11px;padding:14px 14px;font-size:15px;text-align:left;direction:ltr;outline:none}
+  input:focus{border-color:var(--accent)}
+  button{cursor:pointer;border:0;border-radius:11px;padding:14px 20px;font-size:15px;font-weight:700;
+         background:linear-gradient(135deg,var(--accent),#3fb9ad);color:#04222b;font-family:inherit}
+  button:disabled{opacity:.6;cursor:default}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600}
+  .msg{margin:16px 0;padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.7;border:1px solid}
+  .msg.err{border-color:rgba(255,120,120,.45);background:rgba(255,80,80,.08);color:#ffd0d0}
+  .msg.info{border-color:rgba(110,231,215,.35);background:rgba(110,231,215,.07);color:#c9fff6}
+  section#out{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-bottom:10px}
+  .meta b{color:var(--accent);font-weight:700}
+  h2{font-size:16px;font-weight:600;line-height:1.7;margin:0 0 16px;color:#dbe9f2;max-height:4.9em;overflow:hidden}
+  .allbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .allbar span{font-size:13px;color:var(--dim)}
+  .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:rgba(0,0,0,.22);display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#08111a}
+  .card .cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12px;color:var(--dim)}
+  .card button{padding:8px 12px;font-size:12.5px;border-radius:9px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);
+       border-radius:13px;padding:12px 14px;background:rgba(0,0,0,.18);flex-wrap:wrap}
+  .row .lbl{font-size:14px;font-weight:600}
+  .row .lbl small{display:block;font-weight:400;color:var(--dim);font-size:12px;margin-top:3px}
+  footer{margin-top:34px;color:var(--dim);font-size:12.5px;line-height:1.8;border-top:1px solid var(--line);padding-top:16px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">NO<span>V</span>A</div>
+    <div class="badge">معاينة غير منشورة · مش على الموقع الأساسي</div>
+  </header>
+
+  <h1>تحميل من تيك توك: فيديو أو بوست صور</h1>
+  <p class="sub">الصق رابط تيك توك (فيديو، أو بوست صور زي اللي بيبقى فيه كذا صورة) واختار اللي تحمّله. الصفحة دي بتجيب البيانات من نفس الخدمة اللي الموقع بيستخدمها.</p>
+
+  <div class="box">
+    <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://vt.tiktok.com/..." dir="ltr">
+    <button id="go">هات الملفات</button>
+  </div>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <section id="out" hidden>
+    <div class="meta"><span>النوع: <b id="kind"></b></span><span>الحساب: <b id="author"></b></span></div>
+    <h2 id="title"></h2>
+
+    <div id="images" hidden>
+      <div class="allbar">
+        <button id="all">تحميل كل الصور</button>
+        <span id="count"></span>
+      </div>
+      <div id="imgs" class="imgs"></div>
+    </div>
+
+    <div id="videos" class="list" hidden></div>
+  </section>
+
+  <footer>
+    معاينة داخلية لنوفا: بتختبر دعم روابط تيك توك اللي بترجع صور بدل فيديو. مفيش أي حاجة اتنشرت على الموقع الأساسي.
+  </footer>
+</div>
+
+<script>
+'use strict';
+var API = 'https://www.tikwm.com/api/?hd=1&url=';
+var $ = function (id) { return document.getElementById(id); };
+
+function isTT(s) {
+  return /^https?:\/\/((www\.|m\.)?tiktok\.com|(vt|vm)\.tiktok\.com)\//i.test(s);
+}
+function mb(n) {
+  if (!n) return '';
+  var m = n / 1048576;
+  return (m >= 10 ? Math.round(m) : m.toFixed(1)) + ' م.ب';
+}
+function show(kind, text) {
+  var el = $('msg');
+  el.className = 'msg ' + kind;
+  el.textContent = text;
+  el.hidden = false;
+}
+function hideMsg() { $('msg').hidden = true; }
+
+async function save(url, name) {
+  try {
+    var r = await fetch(url);
+    if (!r.ok) throw new Error('x');
+    var b = await r.blob();
+    if (!b.size) throw new Error('empty');
+    var o = URL.createObjectURL(b);
+    var a = document.createElement('a');
+    a.href = o; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(o); }, 30000);
+    return true;
+  } catch (e) {
+    window.open(url, '_blank', 'noopener');
+    return false;
+  }
+}
+
+function reset() {
+  $('out').hidden = true;
+  $('images').hidden = true;
+  $('videos').hidden = true;
+  $('imgs').innerHTML = '';
+  $('videos').innerHTML = '';
+  hideMsg();
+}
+
+async function run() {
+  var s = $('url').value.trim();
+  if (!s) return show('err', 'الصق رابط تيك توك الأول.');
+  if (!isTT(s)) return show('err', 'المعاينة دي لتيك توك بس. لينكات تانية بتشتغل على الموقع الأساسي زي ما هي.');
+  reset();
+  var btn = $('go');
+  btn.disabled = true;
+  var old = btn.textContent;
+  btn.textContent = 'بيجيب…';
+  try {
+    var r = await fetch(API + encodeURIComponent(s));
+    if (!r.ok) throw new Error('http');
+    var d = await r.json();
+    if (d.code !== 0 || !d.data) throw new Error('api');
+    var x = d.data;
+    var imgs = Array.isArray(x.images) ? x.images.filter(Boolean) : [];
+    $('title').textContent = x.title || 'تيك توك';
+    $('author').textContent = (x.author && x.author.unique_id) ? '@' + x.author.unique_id : '—';
+    $('out').hidden = false;
+
+    if (imgs.length) {
+      $('kind').textContent = 'بوست صور (' + imgs.length + ' صور)';
+      $('images').hidden = false;
+      $('count').textContent = imgs.length + ' صور بجودة الأصل';
+      imgs.forEach(function (u, i) {
+        var card = document.createElement('div');
+        card.className = 'card';
+        var im = document.createElement('img');
+        im.src = u; im.loading = 'lazy'; im.alt = 'صورة ' + (i + 1);
+        var cap = document.createElement('div');
+        cap.className = 'cap';
+        var t = document.createElement('span');
+        t.textContent = 'صورة ' + (i + 1);
+        var b = document.createElement('button');
+        b.textContent = 'تحميل';
+        b.onclick = function () { save(u, 'nova-' + (x.id || 'tt') + '-' + (i + 1) + '.jpg'); };
+        cap.appendChild(t); cap.appendChild(b);
+        card.appendChild(im); card.appendChild(cap);
+        $('imgs').appendChild(card);
+      });
+      $('all').onclick = async function () {
+        $('all').disabled = true;
+        for (var i = 0; i < imgs.length; i++) {
+          await save(imgs[i], 'nova-' + (x.id || 'tt') + '-' + (i + 1) + '.jpg');
+          await new Promise(function (r2) { setTimeout(r2, 700); });
+        }
+        $('all').disabled = false;
+      };
+    } else {
+      $('kind').textContent = 'فيديو';
+      $('videos').hidden = false;
+      var rows = [];
+      if (x.hdplay) rows.push({ url: x.hdplay, label: 'أعلى جودة متاحة', size: x.hd_size });
+      if (x.play && x.play !== x.hdplay) rows.push({ url: x.play, label: 'جودة أقل', size: x.size });
+      if (!rows.length) throw new Error('novideo');
+      rows.forEach(function (v, i) {
+        var row = document.createElement('div');
+        row.className = 'row';
+        var lbl = document.createElement('div');
+        lbl.className = 'lbl';
+        lbl.innerHTML = '';
+        lbl.textContent = v.label;
+        var sm = document.createElement('small');
+        sm.textContent = (v.size ? mb(v.size) + ' · ' : '') + 'MP4';
+        lbl.appendChild(sm);
+        var b = document.createElement('button');
+        b.textContent = 'تحميل';
+        b.onclick = function () { save(v.url, 'nova-' + (x.id || 'tt') + (i ? '-sd' : '') + '.mp4'); };
+        row.appendChild(lbl); row.appendChild(b);
+        $('videos').appendChild(row);
+      });
+    }
+  } catch (e) {
+    show('err', 'مقدرتش أجيب الملفات من الرابط ده. اتأكد إن البوست عام ومش محذوف، وجرب تاني.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
+$('go').addEventListener('click', run);
+$('url').addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+</script>
+</body>
+</html>
